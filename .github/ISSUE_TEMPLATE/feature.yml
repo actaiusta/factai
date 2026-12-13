@@ -1,0 +1,40 @@
+name: Feature request
+description: Ask for something Factai does not do, including a secret format it does not recognize
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The maintainers decide which features enter Factai and how they behave. Do not open a pull
+        request before a maintainer labels this issue `accepted`: the issue will then state the
+        behaviour to implement.
+
+        To ask Factai to recognize a secret format, give the name of the service and a link to the
+        public description of the format. Never paste a real value.
+  - type: checkboxes
+    id: before
+    attributes:
+      label: Before you file
+      options:
+        - label: I searched the existing issues and found no request for this.
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what stops you today?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: What Factai would do, as seen from the command line.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you tried
+      description: Workarounds you use today, and why they are not enough.

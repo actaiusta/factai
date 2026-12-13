@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability (private)
+    url: https://github.com/actaiusta/factai/security/advisories/new
+    about: For example, a secret that Factai recognizes leaves it, code of the analysed repository runs, or a file outside the corpus is read. Do not open a public issue; see SECURITY.md.
+  - name: Contributing guide
+    url: https://github.com/actaiusta/factai/blob/main/CONTRIBUTING.md
+    about: How to report a problem and how a change enters Factai.

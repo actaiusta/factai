@@ -1,0 +1,59 @@
+name: Bug
+description: Factai does something different from what it says it does
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        What Factai prints contains text of the repository it read. Do not paste text from a
+        private repository: describe the document by type, path and line. Never paste a secret,
+        even one that Factai hid.
+
+        A secret that Factai recognizes but lets out is a vulnerability: report it
+        [privately](https://github.com/actaiusta/factai/security/advisories/new), as
+        [SECURITY.md](https://github.com/actaiusta/factai/blob/main/SECURITY.md) says. A secret in a
+        format Factai does not recognize is a feature request.
+  - type: checkboxes
+    id: before
+    attributes:
+      label: Before you file
+      options:
+        - label: I searched the existing issues and found no report of this problem.
+          required: true
+        - label: This is not a vulnerability as defined in SECURITY.md.
+          required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The command you ran, with its options. Replace private names if needed.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What Factai printed and its exit code, without text from a private repository.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        factai --version:
+        Python:
+        Operating system:
+        git --version:
+        Installed with (pipx, uv, pip):
+        Model provider and model:
+    validations:
+      required: true
