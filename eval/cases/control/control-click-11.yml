@@ -1,0 +1,15 @@
+format: 1
+id: control-click-11
+set: control
+corpus: {url: https://github.com/pallets/click, revision: "08b803cf32ceb2ae6a772c62d5da42757a897d44"}
+lens: investigate
+input:
+  kind: question
+  question: "Where does click.echo write, and when does it remove the colour codes?"
+  from:
+    - "main:src/click/utils.py::echo"
+type: where
+exercises: [conditions, long_answer]
+notes: "Without a file it writes to standard output, or to standard error with err; without a stream to write to it writes nothing; a string or bytes is written as it is, None as nothing, anything else through str; with nl a line end is added; an empty output only flushes the file; bytes go to the binary stream under the file when there is one; for text, the ANSI style codes are removed when should_strip_ansi says so for the file and the colour setting; the file is flushed after writing."
+author: claude
+reviewer: cykrim

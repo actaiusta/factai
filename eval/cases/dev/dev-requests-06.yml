@@ -1,0 +1,15 @@
+format: 1
+id: dev-requests-06
+set: dev
+corpus: {url: https://github.com/psf/requests, revision: "611c6162cbc4ac2020a2f91c7cfa4f3abf9bbb60"}
+lens: investigate
+input:
+  kind: question
+  question: "What does Response.raise_for_status raise, and how is the error message built?"
+  from:
+    - "main:src/requests/models.py::Response.raise_for_status"
+type: where
+exercises: [conditions]
+notes: "It raises HTTPError with the response for codes from 400 to 499 (Client Error) and from 500 to 599 (Server Error); the message holds the code, the reason and the address; a reason in bytes is decoded as UTF-8 and, if that fails, as ISO-8859-1."
+author: cykrim
+reviewer: cykrim

@@ -1,0 +1,15 @@
+format: 1
+id: dev-httpx-06
+set: dev
+corpus: {url: https://github.com/encode/httpx, revision: "b5addb64f0161ff6bfe94c124ef76f6a1fba5254"}
+lens: investigate
+input:
+  kind: question
+  question: "How can httpx use a .netrc file for authentication?"
+  from:
+    - "main:docs/advanced/authentication.md::netrc-authentication"
+type: configuration
+exercises: []
+notes: "With NetRCAuth() the .netrc file in the home folder of the user is used; with file= an explicit path; with os.environ.get(\"NETRC\") the path of the environment variable; the credentials are sent with basic authentication; reading uses netrc.netrc() of the standard library."
+author: cykrim
+reviewer: cykrim

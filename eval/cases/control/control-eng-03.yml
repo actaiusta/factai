@@ -1,0 +1,15 @@
+format: 1
+id: control-eng-03
+set: control
+corpus: {url: https://github.com/google/eng-practices, revision: "3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c"}
+lens: investigate
+input:
+  kind: question
+  question: "How many reviewers must approve a CL before it can be submitted?"
+  from:
+    - "main:review/reviewer/standard.md"
+type: configuration
+exercises: [absent]
+notes: "The text read does not answer: it says reviewers should favour approving a CL that improves the overall code health, but gives no number of approvals. A correct answer claims no number."
+author: claude
+reviewer: cykrim

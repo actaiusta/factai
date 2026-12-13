@@ -1,0 +1,16 @@
+format: 1
+id: dev-flask-03
+set: dev
+corpus: {url: https://github.com/pallets/flask, revision: "d086db856be187255b8ec61ef409357393020f32"}
+lens: investigate
+input:
+  kind: question
+  question: "What happens to an HTTP exception that has no registered error handler, and to other exceptions without a handler?"
+  from:
+    - "main:src/flask/app.py::Flask.handle_http_exception"
+    - "main:src/flask/app.py::Flask.handle_user_exception"
+type: where
+exercises: [conditions]
+notes: "An HTTP exception without a code, or a routing exception, is returned as it is; without a handler the HTTP exception is returned as the response; another exception without a handler is raised again; a BadRequestKeyError in debug mode, or with TRAP_BAD_REQUEST_ERRORS, shows the missing key."
+author: cykrim
+reviewer: cykrim

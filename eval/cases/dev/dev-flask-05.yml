@@ -1,0 +1,16 @@
+format: 1
+id: dev-flask-05
+set: dev
+corpus: {url: https://github.com/pallets/flask, revision: "d086db856be187255b8ec61ef409357393020f32"}
+lens: investigate
+input:
+  kind: question
+  question: "What happens when a view raises an exception, and what if finalizing the response fails?"
+  from:
+    - "main:src/flask/app.py::Flask.full_dispatch_request"
+    - "main:src/flask/app.py::Flask.finalize_request"
+type: impact
+exercises: [conditions]
+notes: "An exception of the view or of the preprocessing goes to handle_user_exception, and its result is finalized as a normal response; an error while finalizing is raised, except when the finalizing comes from an error handler, and then it is logged and ignored."
+author: cykrim
+reviewer: cykrim

@@ -1,0 +1,16 @@
+format: 1
+id: control-click-08
+set: control
+corpus: {url: https://github.com/pallets/click, revision: "08b803cf32ceb2ae6a772c62d5da42757a897d44"}
+lens: investigate
+input:
+  kind: question
+  question: "How does Context.ensure_object find an object, and when does it create one?"
+  from:
+    - "main:src/click/core.py::Context.find_object"
+    - "main:src/click/core.py::Context.ensure_object"
+type: where
+exercises: [conditions]
+notes: "find_object walks from the context to its parents and returns the first obj that is an instance of the type, or None; ensure_object returns that object, and when there is none it creates an instance of the type, called with no arguments, and sets it as the obj of the context it was called on."
+author: claude
+reviewer: cykrim

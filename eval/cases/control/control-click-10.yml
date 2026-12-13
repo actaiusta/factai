@@ -1,0 +1,16 @@
+format: 1
+id: control-click-10
+set: control
+corpus: {url: https://github.com/pallets/click, revision: "08b803cf32ceb2ae6a772c62d5da42757a897d44"}
+lens: investigate
+input:
+  kind: question
+  question: "How does click.Choice match a value from the command line to one of its choices?"
+  from:
+    - "main:src/click/types.py::Choice.normalize_choice"
+    - "main:src/click/types.py::Choice.convert"
+type: where
+exercises: [conditions]
+notes: "The value and every choice are normalized: an enum member by its name, anything else with str; the token_normalize_func of the context is applied when it is set; without case_sensitive the text is casefolded; the original choice whose normalized form equals the normalized value is returned; when none matches, the conversion fails with the message of an invalid choice."
+author: claude
+reviewer: cykrim

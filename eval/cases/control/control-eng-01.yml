@@ -1,0 +1,15 @@
+format: 1
+id: control-eng-01
+set: control
+corpus: {url: https://github.com/google/eng-practices, revision: "3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c"}
+lens: investigate
+input:
+  kind: question
+  question: "What counts as an emergency CL, what does not, and what makes a deadline hard?"
+  from:
+    - "main:review/emergencies.md"
+type: overview
+exercises: [long_answer]
+notes: "An emergency CL is a small change that lets a major launch go on instead of rolling back, fixes a bug that significantly affects users in production, handles a pressing legal issue or closes a major security hole; in an emergency the reviewer cares about speed and correctness first, and reviews the CL again thoroughly afterwards. Not emergencies: launching this week rather than next, a developer who worked long on a feature, reviewers asleep or away, the end of a Friday, a manager with a soft deadline, rolling back a CL that breaks tests or the build. A hard deadline is one whose miss would be disastrous, such as a contractual obligation, a product that fails in the market, or the yearly shipping of a hardware maker; most deadlines are soft."
+author: claude
+reviewer: cykrim

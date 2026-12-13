@@ -1,0 +1,15 @@
+format: 1
+id: dev-requests-05
+set: dev
+corpus: {url: https://github.com/psf/requests, revision: "611c6162cbc4ac2020a2f91c7cfa4f3abf9bbb60"}
+lens: investigate
+input:
+  kind: question
+  question: "Why does the HTTP method change when a redirect is followed?"
+  from:
+    - "main:src/requests/sessions.py::SessionRedirectMixin.rebuild_method"
+type: why
+exercises: [conditions]
+notes: "A 303 turns every method but HEAD into GET, as RFC 7231 says; a 302 does the same, as browsers do; a 301 turns POST into GET, for the behaviour explained in issue 1704."
+author: cykrim
+reviewer: cykrim

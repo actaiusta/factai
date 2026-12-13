@@ -1,0 +1,15 @@
+format: 1
+id: control-click-12
+set: control
+corpus: {url: https://github.com/pallets/click, revision: "08b803cf32ceb2ae6a772c62d5da42757a897d44"}
+lens: investigate
+input:
+  kind: question
+  question: "How does click.confirm read the answer, and when does it abort?"
+  from:
+    - "main:src/click/termui.py::confirm"
+type: where
+exercises: [conditions]
+notes: "The prompt shows y/n, Y/n or y/N following the default; the answer is lower-cased and stripped; y or yes gives True, n or no gives False; an empty answer gives the default when there is one; any other answer prints Error: invalid input and asks again; Ctrl+C or the end of input raise Abort; with abort set, a negative answer raises Abort."
+author: claude
+reviewer: cykrim

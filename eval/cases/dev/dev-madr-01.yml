@@ -1,0 +1,15 @@
+format: 1
+id: dev-madr-01
+set: dev
+corpus: {url: https://github.com/adr/madr, revision: "ba75bb1b20d42af5746b246ad348c202419ae681"}
+lens: investigate
+input:
+  kind: question
+  question: "Which option did decision record 0000 choose, and why?"
+  from:
+    - "main:template/0000-use-markdown-architectural-decision-records.md"
+type: overview
+exercises: []
+notes: "The choice is MADR 4.0.0; the options considered include the template of Michael Nygard, Y-Statements and no convention; the reasons are making implicit assumptions explicit, a structure for every decision, a lean format, an understandable structure, a living project."
+author: cykrim
+reviewer: cykrim

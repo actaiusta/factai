@@ -1,0 +1,15 @@
+format: 1
+id: dev-httpx-02
+set: dev
+corpus: {url: https://github.com/encode/httpx, revision: "b5addb64f0161ff6bfe94c124ef76f6a1fba5254"}
+lens: investigate
+input:
+  kind: question
+  question: "How is an httpx.Timeout built from a tuple or from separate values?"
+  from:
+    - "main:httpx/_config.py::Timeout.__init__"
+type: configuration
+exercises: [conditions]
+notes: "From another Timeout the four values are copied; from a tuple, connect and read from the first two items, write and pool from the third and fourth if present, otherwise None; with the four explicit parameters those are used; otherwise the default applies to the parameters not given, and without a default ValueError is raised."
+author: cykrim
+reviewer: cykrim

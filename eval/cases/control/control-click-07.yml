@@ -1,0 +1,15 @@
+format: 1
+id: control-click-07
+set: control
+corpus: {url: https://github.com/pallets/click, revision: "08b803cf32ceb2ae6a772c62d5da42757a897d44"}
+lens: investigate
+input:
+  kind: question
+  question: "Which strings does click accept for a boolean parameter, and what happens with another string?"
+  from:
+    - "main:src/click/types.py::BoolParamType"
+type: configuration
+exercises: [long_answer]
+notes: "A bool is kept as it is; a string is stripped and lower-cased; 1, yes, true, on, t and y are true; 0, no, false, off, f, n and the empty string are false; any other string fails with a message that lists the values it recognizes."
+author: claude
+reviewer: cykrim

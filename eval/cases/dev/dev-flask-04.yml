@@ -1,0 +1,15 @@
+format: 1
+id: dev-flask-04
+set: dev
+corpus: {url: https://github.com/pallets/flask, revision: "d086db856be187255b8ec61ef409357393020f32"}
+lens: investigate
+input:
+  kind: question
+  question: "Why is send_from_directory safe to use with a path that comes from the client?"
+  from:
+    - "main:src/flask/helpers.py::send_from_directory"
+type: security
+exercises: []
+notes: "It uses safe_join of Werkzeug so that the path does not leave the folder; the folder must not come from the client; if the path is not an existing regular file a 404 is raised; the function passes to the one of Werkzeug the arguments prepared by Flask."
+author: cykrim
+reviewer: cykrim

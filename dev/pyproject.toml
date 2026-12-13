@@ -1,0 +1,23 @@
+# The tools for whoever develops factai. Installed by `uv sync` in the development
+# environment only: never published, and nothing of factai depends on it.
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "factai-dev"
+version = "0.1.0.dev0"
+description = "The tools for developing factai: replays and evaluations."
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = ["factai"]
+
+[project.scripts]
+factai-dev = "factai_dev:main"
+
+[tool.uv.sources]
+factai = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/factai_dev"]

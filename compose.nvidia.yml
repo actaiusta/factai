@@ -1,0 +1,18 @@
+# An NVIDIA GPU for the model services, on a host with the NVIDIA Container Toolkit:
+#   docker compose -f compose.yml -f compose.nvidia.yml up -d ollama
+
+x-gpu: &gpu
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: all
+            capabilities: [gpu]
+
+services:
+  ollama:
+    <<: *gpu
+  llama-server:
+    <<: *gpu
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda-v1.0.0

@@ -1,0 +1,15 @@
+format: 1
+id: dev-requests-09
+set: dev
+corpus: {url: https://github.com/psf/requests, revision: "611c6162cbc4ac2020a2f91c7cfa4f3abf9bbb60"}
+lens: investigate
+input:
+  kind: question
+  question: "When does PreparedRequest.prepare_url raise InvalidURL, and when another error?"
+  from:
+    - "main:src/requests/models.py::PreparedRequest.prepare_url"
+type: where
+exercises: [conditions, precise_quote]
+notes: "A URL with a colon that does not start with http is kept as it is; a URL the parser refuses raises InvalidURL with the message of the parser; a URL without a scheme raises MissingSchema, not InvalidURL; a URL without a host raises InvalidURL saying no host was supplied; a non-ASCII host that IDNA cannot encode, or an ASCII host that starts with * or ., raises InvalidURL saying the URL has an invalid label. The same raise of the invalid label is written twice: a citation of that line alone names two places."
+author: claude
+reviewer: cykrim

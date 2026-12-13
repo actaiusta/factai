@@ -1,0 +1,16 @@
+format: 1
+id: dev-flask-02
+set: dev
+corpus: {url: https://github.com/pallets/flask, revision: "d086db856be187255b8ec61ef409357393020f32"}
+lens: investigate
+input:
+  kind: question
+  question: "When does Flask set, delete or skip the session cookie in a response?"
+  from:
+    - "main:src/flask/sessions.py::SecureCookieSessionInterface.save_session"
+    - "main:src/flask/sessions.py::SessionInterface.should_set_cookie"
+type: security
+exercises: [conditions]
+notes: "It adds Vary: Cookie if the session was accessed; an empty and modified session deletes the cookie; an empty session not modified writes nothing; otherwise the cookie is written if the session is modified, or if it is permanent and SESSION_REFRESH_EACH_REQUEST is true."
+author: cykrim
+reviewer: cykrim

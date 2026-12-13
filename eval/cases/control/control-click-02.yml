@@ -1,0 +1,15 @@
+format: 1
+id: control-click-02
+set: control
+corpus: {url: https://github.com/pallets/click, revision: "08b803cf32ceb2ae6a772c62d5da42757a897d44"}
+lens: investigate
+input:
+  kind: question
+  question: "When does a click Option prompt the user for its value?"
+  from:
+    - "main:src/click/core.py::Option.consume_value"
+type: configuration
+exercises: [conditions, precise_quote]
+notes: "The value is first taken as Parameter.consume_value takes it; a flag used without a value prompts when prompt is set and the parsing is not resilient, and otherwise takes its activation value; a multiple option replaces each missing value with the activation value; a value that is not set, or that comes from the default map or the default, prompts when prompt is set, the option is required or prompt_required is set, and the parsing is not resilient. The call that prompts is written twice: a citation of that line alone names two places."
+author: claude
+reviewer: cykrim

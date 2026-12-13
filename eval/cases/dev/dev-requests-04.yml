@@ -1,0 +1,15 @@
+format: 1
+id: dev-requests-04
+set: dev
+corpus: {url: https://github.com/psf/requests, revision: "611c6162cbc4ac2020a2f91c7cfa4f3abf9bbb60"}
+lens: investigate
+input:
+  kind: question
+  question: "How does HTTPAdapter.send interpret the timeout argument?"
+  from:
+    - "main:src/requests/adapters.py::HTTPAdapter.send"
+type: configuration
+exercises: [conditions]
+notes: "A tuple is split into connect and read timeouts, and an invalid tuple raises ValueError with a message that explains the two forms; a TimeoutSauce object is used as it is; any other value applies to both timeouts."
+author: cykrim
+reviewer: cykrim

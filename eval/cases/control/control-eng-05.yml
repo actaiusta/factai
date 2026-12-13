@@ -1,0 +1,16 @@
+format: 1
+id: control-eng-05
+set: control
+corpus: {url: https://github.com/google/eng-practices, revision: "3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c"}
+lens: investigate
+input:
+  kind: question
+  question: "What should a reviewer do when a developer disagrees with a comment, or offers to clean up later?"
+  from:
+    - "main:review/reviewer/pushback.md::who-is-right-who_is_right"
+    - "main:review/reviewer/pushback.md::cleaning-it-up-later-later"
+type: why
+exercises: [conditions]
+notes: "First consider whether the developer is right, and if so let the issue drop; otherwise explain again why the suggestion is correct, and keep advocating it when the improvement of code health justifies the work, politely. A clean-up promised for later rarely happens unless it is done immediately, so it is usually best to insist on cleaning up now; new complexity must be cleaned up before submission unless it is an emergency; surrounding problems that cannot be fixed now get a bug filed and assigned to the developer, optionally with a TODO that references it."
+author: claude
+reviewer: cykrim

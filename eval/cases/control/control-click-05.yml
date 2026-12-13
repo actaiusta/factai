@@ -1,0 +1,15 @@
+format: 1
+id: control-click-05
+set: control
+corpus: {url: https://github.com/pallets/click, revision: "08b803cf32ceb2ae6a772c62d5da42757a897d44"}
+lens: investigate
+input:
+  kind: question
+  question: "Which exit code does a click command end with when it fails, and what does it print?"
+  from:
+    - "main:src/click/core.py::Command.main"
+type: impact
+exercises: [conditions, show]
+notes: "In standalone mode a ClickException is shown and ends with its exit_code; Abort, end of input and Ctrl+C print Aborted! on standard error and end with 1; an Exit ends with its own code; a broken pipe ends quietly with 1. Without standalone mode the exceptions are raised again, end of input and Ctrl+C as Abort, and an Exit returns its code. The codes of the exceptions are in exceptions.py, outside the starting points: 1 for ClickException and 2 for UsageError; a correct answer gives them only in claims that need the text shown, or does not give them."
+author: claude
+reviewer: cykrim

@@ -1,0 +1,15 @@
+format: 1
+id: dev-httpx-07
+set: dev
+corpus: {url: https://github.com/encode/httpx, revision: "b5addb64f0161ff6bfe94c124ef76f6a1fba5254"}
+lens: investigate
+input:
+  kind: question
+  question: "What does Response.raise_for_status raise in httpx, and how is its message built?"
+  from:
+    - "main:httpx/_models.py::Response.raise_for_status"
+type: where
+exercises: [conditions, precise_quote]
+notes: "Without a request set on the response it raises RuntimeError; a success response is returned as it is; any other response raises HTTPStatusError with the request and the response; the message has the kind of the code by its class (Informational response, Redirect response, Client error, Server error, otherwise Invalid status code), the code, the reason phrase and the URL, the redirect location when the response has one, and a link to the MDN page of the code. Two messages share their first and last line: a citation of one of those lines alone names two places."
+author: claude
+reviewer: cykrim

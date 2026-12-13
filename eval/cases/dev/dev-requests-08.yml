@@ -1,0 +1,15 @@
+format: 1
+id: dev-requests-08
+set: dev
+corpus: {url: https://github.com/psf/requests, revision: "611c6162cbc4ac2020a2f91c7cfa4f3abf9bbb60"}
+lens: investigate
+input:
+  kind: question
+  question: "Which security problem was fixed in version 2.32.0?"
+  from:
+    - "main:HISTORY.md::2320-2024-05-20"
+type: consistency
+exercises: []
+notes: "A verify=False in the first request of a session made the requests that followed to the same origin skip the verification of certificates; the advisory is GHSA-9wx4-h78v-vm56."
+author: cykrim
+reviewer: cykrim
