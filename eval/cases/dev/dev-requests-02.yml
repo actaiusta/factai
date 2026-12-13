@@ -1,0 +1,16 @@
+format: 1
+id: dev-requests-02
+set: dev
+corpus: {url: https://github.com/psf/requests, revision: "611c6162cbc4ac2020a2f91c7cfa4f3abf9bbb60"}
+lens: investigate
+input:
+  kind: question
+  question: "How are the settings of a session combined with the settings of a single request?"
+  from:
+    - "main:src/requests/sessions.py::merge_setting"
+    - "main:src/requests/sessions.py::Session.prepare_request"
+type: configuration
+exercises: [conditions]
+notes: "If the setting of the session is None, the one of the request applies, and the other way round; if either is not a mapping, the one of the request applies; two mappings are merged with precedence to the request, and keys whose value is None are removed; headers are merged without regard to case; the cookies of the session and of the request are merged."
+author: cykrim
+reviewer: cykrim

@@ -1,0 +1,15 @@
+format: 1
+id: control-eng-06
+set: control
+corpus: {url: https://github.com/google/eng-practices, revision: "3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c"}
+lens: investigate
+input:
+  kind: question
+  question: "What do code reviewers look at in a change?"
+  from:
+    - "main:review/index.md::what-do-code-reviewers-look-for-look_for"
+type: overview
+exercises: [long_answer]
+notes: "Design, whether the code is well designed for the system; functionality, whether it behaves as the author intended and well for its users; complexity, whether it could be simpler and understood by another developer; tests, correct and well designed; naming, clear names; comments, clear and useful; style, following the style guides; documentation, updated where relevant."
+author: claude
+reviewer: cykrim

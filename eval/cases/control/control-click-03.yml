@@ -1,0 +1,15 @@
+format: 1
+id: control-click-03
+set: control
+corpus: {url: https://github.com/pallets/click, revision: "08b803cf32ceb2ae6a772c62d5da42757a897d44"}
+lens: investigate
+input:
+  kind: question
+  question: "When does click page its output through a pager program, and when does it write without one?"
+  from:
+    - "main:src/click/_termui_impl.py::_pager_contextmanager"
+type: configuration
+exercises: [conditions, precise_quote]
+notes: "Without a standard output it writes to a text stream in memory; when standard input or standard output is not a terminal it writes without a pager; the PAGER environment variable names the pager, split into words as a POSIX shell does; with PAGER set, Windows uses a temporary file; without PAGER, TERM set to dumb or emacs writes without a pager, otherwise more through a temporary file on Windows and OS/2 and less through a pipe elsewhere; when the pager program cannot be found it writes without a pager. The return without a pager is written three times: a citation of that line alone names three places."
+author: claude
+reviewer: cykrim

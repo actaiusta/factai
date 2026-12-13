@@ -1,0 +1,15 @@
+format: 1
+id: dev-flask-01
+set: dev
+corpus: {url: https://github.com/pallets/flask, revision: "d086db856be187255b8ec61ef409357393020f32"}
+lens: investigate
+input:
+  kind: question
+  question: "How does Config.from_prefixed_env load environment variables?"
+  from:
+    - "main:src/flask/config.py::Config.from_prefixed_env"
+type: configuration
+exercises: [conditions]
+notes: "It takes the variables that start with the prefix, FLASK_ by default, in alphabetical order, and removes the prefix; it tries to convert each value with json.loads, and leaves it a string if that fails; a key with __ sets a value in a nested dictionary, creating the missing intermediate dictionaries."
+author: cykrim
+reviewer: cykrim

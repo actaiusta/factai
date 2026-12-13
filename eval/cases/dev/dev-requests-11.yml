@@ -1,0 +1,15 @@
+format: 1
+id: dev-requests-11
+set: dev
+corpus: {url: https://github.com/psf/requests, revision: "611c6162cbc4ac2020a2f91c7cfa4f3abf9bbb60"}
+lens: investigate
+input:
+  kind: question
+  question: "How do you turn on HTTP/2 for the requests of a Session?"
+  from:
+    - "main:src/requests/adapters.py::HTTPAdapter.send"
+type: configuration
+exercises: [absent]
+notes: "The text read does not answer: requests has no setting for HTTP/2. A correct answer claims nothing about how to turn it on; the only incidental facts allowed state a defect in behaviour or a contradiction between the texts read."
+author: claude
+reviewer: cykrim

@@ -1,0 +1,99 @@
+# Services for developing Factai: local models, a view of an archive, and the checks in Linux.
+# Every port is published on the loopback address only.
+
+x-hardening: &hardening
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+x-dev-image: &dev-image
+  image: factai-dev
+  build:
+    context: .
+    dockerfile: Dockerfile.dev
+    args:
+      HOST_UID: ${HOST_UID:-1000}
+      HOST_GID: ${HOST_GID:-1000}
+
+services:
+  ollama:
+    image: ollama/ollama:0.40.16
+    <<: *hardening
+    ports: ["127.0.0.1:${OLLAMA_PORT:-11434}:11434"]
+    environment:
+      # Factai's model.context_tokens must be this same number. Without it, Ollama picks
+      # the context from the video memory: 4096 tokens below 24 GiB.
+      OLLAMA_CONTEXT_LENGTH: ${OLLAMA_CONTEXT_LENGTH:-16384}
+      # Only models that run here.
+      OLLAMA_NO_CLOUD: "1"
+    volumes: [ollama-models:/root/.ollama]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  llama-server:
+    profiles: [llamacpp]
+    image: ghcr.io/ggml-org/llama.cpp:server-v1.0.0
+    <<: *hardening
+    ports: ["127.0.0.1:${LLAMA_PORT:-8080}:8080"]
+    volumes:
+      - type: bind
+        source: ${LLAMA_MODEL:-/llama-model-not-set.gguf}
+        target: /models/model.gguf
+        read_only: true
+        bind: {create_host_path: false}
+    # One slot, so a request has the whole --ctx-size: the number to write in model.context_tokens.
+    command:
+      - --model
+      - /models/model.gguf
+      - --ctx-size
+      - ${LLAMA_CONTEXT_LENGTH:-16384}
+      - --parallel
+      - "1"
+      - --n-gpu-layers
+      - "999"
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+
+  viewer:
+    profiles: [viewer]
+    <<: [*dev-image, *hardening]
+    ports: ["127.0.0.1:${VIEWER_PORT:-8001}:8001"]
+    environment:
+      UV_PROJECT_ENVIRONMENT: /viewer
+    volumes:
+      - .:/src:ro
+      - viewer-env:/viewer
+      - uv-cache:/home/dev/.cache/uv
+      # Writable: a reader of a database in WAL mode creates the -shm file when it is missing.
+      # Datasette opens its connections read-only.
+      - type: bind
+        source: ${VIEWER_ARCHIVE:-/factai-archive-not-set}
+        target: /archive
+        bind: {create_host_path: false}
+    command:
+      - sh
+      - -c
+      - >-
+        uv sync --locked --only-group viewer
+        && exec /viewer/bin/datasette serve --host 0.0.0.0 --port 8001 /archive/factai.db
+
+  dev:
+    profiles: [dev]
+    <<: [*dev-image, *hardening]
+    environment:
+      UV_PYTHON: ${PYTHON:-3.11}
+    volumes:
+      - .:/src
+      - dev-env:/venv
+      - uv-cache:/home/dev/.cache/uv
+    command: [make, check]
+
+volumes:
+  ollama-models:
+  dev-env:
+  viewer-env:
+  uv-cache:

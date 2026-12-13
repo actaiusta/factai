@@ -1,0 +1,2 @@
+# The development image copies nothing from the repository: the source is mounted at run time.
+*

@@ -1,0 +1,16 @@
+format: 1
+id: dev-httpx-05
+set: dev
+corpus: {url: https://github.com/encode/httpx, revision: "b5addb64f0161ff6bfe94c124ef76f6a1fba5254"}
+lens: investigate
+input:
+  kind: question
+  question: "How does httpx differ from requests on redirects and on timeouts?"
+  from:
+    - "main:docs/compatibility.md::redirects"
+    - "main:docs/compatibility.md::timeouts"
+type: consistency
+exercises: []
+notes: "httpx does not follow redirects by default, and they are enabled with follow_redirects=True for a request or for a client; httpx has default timeouts and requests none, and timeout=None gives the behaviour of requests."
+author: cykrim
+reviewer: cykrim

@@ -1,0 +1,15 @@
+format: 1
+id: dev-madr-03
+set: dev
+corpus: {url: https://github.com/adr/madr, revision: "ba75bb1b20d42af5746b246ad348c202419ae681"}
+lens: investigate
+input:
+  kind: question
+  question: "What should the Confirmation section of an ADR describe?"
+  from:
+    - "main:template/adr-template.md::confirmation"
+type: where
+exercises: []
+notes: "How it is confirmed that the implementation follows the decision, for example with a review of the design or of the code, or with an automated test such as ArchUnit; the section is optional but present in many ADRs."
+author: cykrim
+reviewer: cykrim

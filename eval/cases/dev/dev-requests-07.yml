@@ -1,0 +1,16 @@
+format: 1
+id: dev-requests-07
+set: dev
+corpus: {url: https://github.com/psf/requests, revision: "611c6162cbc4ac2020a2f91c7cfa4f3abf9bbb60"}
+lens: investigate
+input:
+  kind: question
+  question: "When does requests read credentials from a .netrc file, and which file does it use?"
+  from:
+    - "main:src/requests/sessions.py::Session.prepare_request"
+    - "main:src/requests/utils.py::get_netrc_auth"
+type: configuration
+exercises: [conditions, show]
+notes: "Only with trust_env and without credentials in the request or in the session; the file is the one named by the NETRC environment variable, otherwise the first that exists among the names of NETRC_FILES in the home folder of the user; errors of reading or parsing are ignored, unless raise_errors. The names of the files are in NETRC_FILES, outside the starting points: the case also measures the need show."
+author: cykrim
+reviewer: cykrim

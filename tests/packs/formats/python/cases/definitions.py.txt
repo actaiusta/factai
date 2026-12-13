@@ -1,0 +1,105 @@
+"""A module with one of everything that is, or is not, a unit."""
+import os
+import typing
+from typing import Callable, NewType, Optional, TypeAlias, TypeVar, Union
+
+LIMIT = 10
+_PRIVATE_LIMIT_ = 20
+HTTP_200: int = 200
+value = 1
+_ = 2
+__all__ = ["Shape"]
+Mixed_Case = 3
+undeclared: int
+T = TypeVar("T")
+UserId = NewType("UserId", int)
+Number = Union[int, float]
+Handler: TypeAlias = "Callable[[int], None]"
+Maybe = typing.Optional[int]
+Either = int | str
+double = lambda number: number * 2
+first = second = 0
+left, right = 1, 2
+value += 1
+os.environ["MODE"] = "test"
+
+
+# A comment above a function is not part of it.
+def top(argument):
+    """A function."""
+    local = 1
+
+    def helper():
+        return local
+
+    class Local:
+        field = 1
+
+        def method(self):
+            pass
+
+    return helper  # nor is a comment after its last statement
+
+
+async def fetch():
+    pass
+
+
+@property
+def not_a_property():
+    pass
+
+
+@typing.final
+class Shape:
+    """A class."""
+
+    sides = 0
+    NAME: str
+    area = lambda self: 0
+    Point = tuple[int, int]
+    Corner = Optional["Shape"]
+
+    def __init__(self, sides):
+        self.sides = sides
+        self.cache: dict = {}
+
+    @staticmethod
+    def unit():
+        return Shape(1)
+
+    @property
+    def perimeter(self):
+        return 0
+
+    async def draw(self):
+        pass
+
+    class Inner:
+        def method(self):
+            def inner():
+                pass
+
+
+with open(os.devnull) as sink:
+    opened_here = sink
+
+    def inside_with():
+        pass
+
+
+for number in range(3):
+    class InsideFor:
+        pass
+else:
+    after_loop = number
+
+while False:
+    in_while = 1
+
+match value:
+    case 1:
+        in_case = "one"
+    case _:
+        def inside_case():
+            pass

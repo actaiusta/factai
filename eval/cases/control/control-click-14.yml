@@ -1,0 +1,15 @@
+format: 1
+id: control-click-14
+set: control
+corpus: {url: https://github.com/pallets/click, revision: "08b803cf32ceb2ae6a772c62d5da42757a897d44"}
+lens: investigate
+input:
+  kind: question
+  question: "What does a decorator made by make_pass_decorator pass to the command, and what if no object is found?"
+  from:
+    - "main:src/click/decorators.py::make_pass_decorator"
+type: where
+exercises: [conditions]
+notes: "It takes the current context; with ensure it calls ensure_object, which creates the object when it is missing, otherwise find_object, which looks in the context and in its parents; when there is no object it raises RuntimeError naming the type; otherwise it invokes the callback through ctx.invoke with the object as the first argument."
+author: claude
+reviewer: cykrim

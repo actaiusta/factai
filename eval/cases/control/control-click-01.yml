@@ -1,0 +1,15 @@
+format: 1
+id: control-click-01
+set: control
+corpus: {url: https://github.com/pallets/click, revision: "08b803cf32ceb2ae6a772c62d5da42757a897d44"}
+lens: investigate
+input:
+  kind: question
+  question: "When does click.Path reject a value, and what does it return otherwise?"
+  from:
+    - "main:src/click/types.py::Path.convert"
+type: where
+exercises: [conditions, precise_quote, long_answer]
+notes: "A dash is accepted as it is when file_okay and allow_dash are set; with resolve_path the path is made absolute with realpath; a path that does not exist is returned as it is when exists is false, otherwise it fails saying it does not exist; it fails when it is a file and file_okay is false; when it is a directory and dir_okay is false; when readable is set and it cannot be read; when writable is set and it cannot be written; when executable is set and it cannot be executed; otherwise it returns the path through coerce_path_result. Every failure formats its message with the same line of arguments: a citation of that line alone names six places."
+author: claude
+reviewer: cykrim

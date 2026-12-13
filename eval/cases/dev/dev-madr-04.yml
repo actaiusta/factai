@@ -1,0 +1,15 @@
+format: 1
+id: dev-madr-04
+set: dev
+corpus: {url: https://github.com/adr/madr, revision: "ba75bb1b20d42af5746b246ad348c202419ae681"}
+lens: investigate
+input:
+  kind: question
+  question: "Which sections does the minimal ADR template contain?"
+  from:
+    - "main:template/adr-template-minimal.md"
+type: overview
+exercises: []
+notes: "A title that stands for the problem and the solution; Context and Problem Statement; Considered Options; Decision Outcome with the choice and its reason, and Consequences as an optional item."
+author: cykrim
+reviewer: cykrim

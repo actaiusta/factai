@@ -1,0 +1,25 @@
+SUPPLY CONTRACT
+
+between Purchasing Office Ltd (the Customer) and Northern Paper Mill plc (the Supplier)
+
+Art. 1 - Subject
+The Supplier delivers printer paper in reams of 500 sheets, A4 size, 80 g/m2.
+
+Art. 2 - Term
+The contract runs from 1 January 2026 to 31 December 2027 and renews from year to year
+unless either party withdraws.
+
+Art. 3 - Price
+The price is 4.20 euros per ream, VAT excluded, fixed for the whole term.
+
+Art. 4 - Deliveries
+Deliveries are made within 5 working days of the order.
+For each day of delay the Supplier pays a penalty of 50 euros, up to a maximum
+of 1,000 euros per order.
+
+Art. 5 - Withdrawal
+Either party may withdraw with 60 days of written notice, sent by registered
+electronic mail.
+
+Art. 6 - Jurisdiction
+The courts of Manchester have jurisdiction over any dispute.

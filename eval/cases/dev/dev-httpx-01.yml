@@ -1,0 +1,15 @@
+format: 1
+id: dev-httpx-01
+set: dev
+corpus: {url: https://github.com/encode/httpx, revision: "b5addb64f0161ff6bfe94c124ef76f6a1fba5254"}
+lens: investigate
+input:
+  kind: question
+  question: "When does httpx drop the Authorization header while following a redirect?"
+  from:
+    - "main:httpx/_client.py::BaseClient._redirect_headers"
+type: security
+exercises: [conditions]
+notes: "When the target does not have the same origin and the change is not a direct upgrade from HTTP to HTTPS; with another origin the Host header is updated; when the method becomes GET, Content-Length and Transfer-Encoding are removed; the Cookie header is always removed."
+author: cykrim
+reviewer: cykrim

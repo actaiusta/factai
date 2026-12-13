@@ -1,0 +1,15 @@
+format: 1
+id: control-click-09
+set: control
+corpus: {url: https://github.com/pallets/click, revision: "08b803cf32ceb2ae6a772c62d5da42757a897d44"}
+lens: investigate
+input:
+  kind: question
+  question: "How does click check a number against an IntRange or a FloatRange?"
+  from:
+    - "main:src/click/types.py::_NumberRangeBase.convert"
+type: where
+exercises: [conditions]
+notes: "The value is first converted to a number; it is below the minimum when smaller, or smaller or equal with min_open; above the maximum when larger, or larger or equal with max_open; with clamp a value out of the range becomes the nearest valid value; otherwise a value out of the range fails with a message that describes the range."
+author: claude
+reviewer: cykrim

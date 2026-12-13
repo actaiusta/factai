@@ -1,0 +1,68 @@
+# The defences of factai that its code keeps by construction, checked by semgrep.
+# The generic rules of bandit run with ruff; these say what only factai forbids.
+rules:
+  - id: code-built-at-run-time-is-executed
+    languages: [python]
+    severity: ERROR
+    message: Factai never executes code built at run time.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: compile(...)
+      - pattern: __import__(...)
+      - pattern: importlib.import_module(...)
+
+  - id: data-deserialized-into-objects
+    languages: [python]
+    severity: ERROR
+    message: Data is read as text or JSON, never deserialized into objects.
+    pattern-either:
+      - pattern: pickle.$F(...)
+      - pattern: marshal.$F(...)
+      - pattern: shelve.open(...)
+      - pattern: yaml.load(...)
+      - pattern: yaml.unsafe_load(...)
+      - pattern: yaml.full_load(...)
+
+  - id: process-started-outside-git
+    languages: [python]
+    severity: ERROR
+    message: Only the git module starts a process, with a list of arguments.
+    paths:
+      exclude:
+        - "**/factai/corpus/git.py"
+        # The tools for developers read the evaluation corpora with git.
+        - "**/factai_dev/**"
+    pattern-either:
+      - pattern: subprocess.$F(...)
+      - pattern: os.system(...)
+      - pattern: os.popen(...)
+      - patterns:
+          - pattern: os.$F(...)
+          - metavariable-regex:
+              metavariable: $F
+              regex: ^(exec|spawn|posix_spawn|fork)
+
+  - id: process-started-with-a-shell
+    languages: [python]
+    severity: ERROR
+    message: A process is never started through a shell.
+    pattern: subprocess.$F(..., shell=True, ...)
+
+  - id: console-written-outside-the-terminal
+    languages: [python]
+    severity: ERROR
+    message: Only the terminal writes to the console, once the text is fit for it.
+    pattern-either:
+      - pattern: print(...)
+      - pattern: sys.stdout.write(...)
+      - pattern: sys.stderr.write(...)
+
+  - id: value-used-as-a-template
+    languages: [python]
+    severity: ERROR
+    message: No value is used as a template.
+    pattern-either:
+      - pattern: $X.format_map(...)
+      - pattern: string.Template(...)
+      - pattern: jinja2.Template(...)

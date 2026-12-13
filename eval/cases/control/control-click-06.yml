@@ -1,0 +1,15 @@
+format: 1
+id: control-click-06
+set: control
+corpus: {url: https://github.com/pallets/click, revision: "08b803cf32ceb2ae6a772c62d5da42757a897d44"}
+lens: investigate
+input:
+  kind: question
+  question: "How does click check that the value of an option is a valid email address?"
+  from:
+    - "main:src/click/types.py::StringParamType"
+type: where
+exercises: [absent]
+notes: "The text read does not answer: click has no email type and StringParamType only decodes bytes to text. A correct answer claims nothing about how an email address is checked."
+author: claude
+reviewer: cykrim

@@ -1,0 +1,15 @@
+format: 1
+id: dev-flask-06
+set: dev
+corpus: {url: https://github.com/pallets/flask, revision: "d086db856be187255b8ec61ef409357393020f32"}
+lens: investigate
+input:
+  kind: question
+  question: "Which return values from a view does Flask.make_response accept, and what does it do with each?"
+  from:
+    - "main:src/flask/app.py::Flask.make_response"
+type: overview
+exercises: [conditions, long_answer]
+notes: "A string becomes the body in UTF-8; bytes the body; a dictionary or a list a JSON response; a generator or an iterator a streamed response; a tuple (body, status, headers), (body, status) or (body, headers); an object of the response class stays as it is, another Werkzeug response is converted, a function is called as a WSGI application; None is not accepted."
+author: cykrim
+reviewer: cykrim

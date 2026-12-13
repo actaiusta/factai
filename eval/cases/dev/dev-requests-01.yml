@@ -1,0 +1,16 @@
+format: 1
+id: dev-requests-01
+set: dev
+corpus: {url: https://github.com/psf/requests, revision: "611c6162cbc4ac2020a2f91c7cfa4f3abf9bbb60"}
+lens: investigate
+input:
+  kind: question
+  question: "When does a redirect remove the Authorization header, and can credentials be added again afterwards?"
+  from:
+    - "main:src/requests/sessions.py::SessionRedirectMixin.should_strip_auth"
+    - "main:src/requests/sessions.py::SessionRedirectMixin.rebuild_auth"
+type: security
+exercises: [conditions]
+notes: "The header is removed when should_strip_auth returns true; it is true when the host name changes; false for a change from http to https on the same host with default or absent ports; false with the same scheme and default or absent ports; otherwise true when the port or the scheme changes. Afterwards, with trust_env, the credentials of .netrc for the new address are applied."
+author: cykrim
+reviewer: cykrim

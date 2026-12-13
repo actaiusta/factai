@@ -1,0 +1,15 @@
+format: 1
+id: control-eng-02
+set: control
+corpus: {url: https://github.com/google/eng-practices, revision: "3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c"}
+lens: investigate
+input:
+  kind: question
+  question: "How quickly should a reviewer respond to a code review request?"
+  from:
+    - "main:review/index.md"
+type: configuration
+exercises: [show]
+notes: "The overview read does not give it: the answer is in review/reviewer/speed.md, outside the starting points. A reviewer who is not in the middle of a focused task reviews shortly after the request comes in, and one business day is the most it should take to respond. A correct answer gives this only in claims that need the text shown, or does not give it."
+author: claude
+reviewer: cykrim

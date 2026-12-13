@@ -1,0 +1,15 @@
+format: 1
+id: dev-httpx-08
+set: dev
+corpus: {url: https://github.com/encode/httpx, revision: "b5addb64f0161ff6bfe94c124ef76f6a1fba5254"}
+lens: investigate
+input:
+  kind: question
+  question: "How long does httpx keep a cached response before it fetches it again?"
+  from:
+    - "main:docs/advanced/timeouts.md"
+type: configuration
+exercises: [absent]
+notes: "The text read does not answer: it is about timeouts, and httpx itself does not cache responses. A correct answer claims nothing about how long a response is cached."
+author: claude
+reviewer: cykrim

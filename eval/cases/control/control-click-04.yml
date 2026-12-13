@@ -1,0 +1,15 @@
+format: 1
+id: control-click-04
+set: control
+corpus: {url: https://github.com/pallets/click, revision: "08b803cf32ceb2ae6a772c62d5da42757a897d44"}
+lens: investigate
+input:
+  kind: question
+  question: "Which styles can click.style apply to a text, and how is a colour given?"
+  from:
+    - "main:src/click/termui.py::style"
+type: overview
+exercises: [long_answer]
+notes: "A text that is not a string is converted with str; fg and bg take a colour name (black, red, green, yellow, blue, magenta, cyan, white, their bright variants, or reset), an integer from 0 to 255 for 256-colour terminals, or an RGB tuple for true-colour terminals; an invalid colour raises ValueError; bold, dim, underline, overline, italic, blink, reverse and strikethrough each turn their mode on with True and off with False, and are left as they are with None; a code that resets every style is added at the end unless reset is False."
+author: claude
+reviewer: cykrim

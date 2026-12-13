@@ -1,0 +1,28 @@
+clock[if sys.platform == "win32"]	function	10-11
+only_here	variable	13-13
+clock[elif sys.platform == "darwin"]	function	15-16
+clock[else]	function	18-19
+compute[except (ImportError, AttributeError)]	function	24-25
+compute[except Exception]	function	27-28
+compute[except]	function	30-31
+compute[try-else]	function	33-34
+compute[finally]	function	36-37
+lock[try]	variable	40-40
+lock[except ValueError]	variable	42-42
+modern[if sys.version_info >= ( 3, 12, )]	function	48-49
+modern[if sys.platform == "linux"]	function	52-53
+modern[else]	function	55-56
+trace[if sys.flags.debug]	function	61-62
+trace[else]	function	64-65
+Buffer[if sys.maxsize > 2**32]	class	68-70
+Buffer[if sys.maxsize > 2**32].read	method	69-70
+Buffer[else]	class	72-77
+Buffer[else].read	method	73-74
+Buffer[else].read~2	method	76-77
+same[if True]	function	80-81
+same[if True]~2	function	83-84
+same	function	85-86
+same~2	function	87-88
+outer	function	91-98
+outer.step[if sys.flags.optimize]	inner_function	93-94
+outer.step[else]	inner_function	96-97

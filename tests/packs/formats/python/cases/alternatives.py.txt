@@ -1,0 +1,98 @@
+"""Definitions written more than once, told apart by the condition around them."""
+import sys
+
+try:
+    import simplejson as json
+except ImportError:
+    import json
+
+if sys.platform == "win32":
+    def clock():
+        return 1
+
+    only_here = True
+elif sys.platform == "darwin":
+    def clock():
+        return 2
+else:
+    def clock():
+        return 3
+
+try:
+    from fast import compute
+except (ImportError, AttributeError):
+    def compute():
+        return 0
+except Exception as error:
+    def compute():
+        raise error
+except:
+    def compute():
+        return -1
+else:
+    def compute():
+        return 1
+finally:
+    def compute():
+        return 2
+
+try:
+    lock = None
+except* ValueError:
+    lock = 1
+
+if sys.version_info >= (
+    3,
+    12,
+):
+    def modern():
+        return True
+else:
+    if sys.platform == "linux":
+        def modern():
+            return False
+    else:
+        def modern():
+            return None
+
+if sys.flags.debug:
+    with open("log") as log:
+        for line in log:
+            def trace():
+                return line
+else:
+    def trace():
+        return None
+
+if sys.maxsize > 2**32:
+    class Buffer:
+        def read(self):
+            return 8
+else:
+    class Buffer:
+        def read(self):
+            return 4
+
+        def read(self):
+            return 2
+
+if True:
+    def same():
+        return 1
+if True:
+    def same():
+        return 2
+def same():
+    return 3
+def same():
+    return 4
+
+
+def outer():
+    if sys.flags.optimize:
+        def step():
+            return 1
+    else:
+        def step():
+            return 2
+    return step

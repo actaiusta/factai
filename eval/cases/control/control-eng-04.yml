@@ -1,0 +1,16 @@
+format: 1
+id: control-eng-04
+set: control
+corpus: {url: https://github.com/google/eng-practices, revision: "3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c"}
+lens: investigate
+input:
+  kind: question
+  question: "Why should CLs be small, and when is a large CL acceptable?"
+  from:
+    - "main:review/developer/small-cls.md::why-write-small-cls-why"
+    - "main:review/developer/small-cls.md::when-are-large-cls-okay-large-okay"
+type: why
+exercises: [conditions, long_answer]
+notes: "Small CLs are reviewed more quickly and more thoroughly, are less likely to introduce bugs, waste less work if rejected, are easier to merge and to design well, block less on reviews and are simpler to roll back; reviewers may reject a change only because it is too large. A large CL is acceptable when it deletes an entire file, which counts as about one line, or when a trusted automatic refactoring tool generated it, though merging and testing still matter."
+author: claude
+reviewer: cykrim

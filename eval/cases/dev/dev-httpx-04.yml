@@ -1,0 +1,15 @@
+format: 1
+id: dev-httpx-04
+set: dev
+corpus: {url: https://github.com/encode/httpx, revision: "b5addb64f0161ff6bfe94c124ef76f6a1fba5254"}
+lens: investigate
+input:
+  kind: question
+  question: "What is the default timeout behaviour of httpx, and how can timeouts be disabled?"
+  from:
+    - "main:docs/advanced/timeouts.md"
+type: overview
+exercises: []
+notes: "By default TimeoutException is raised after 5 seconds of network inactivity; timeout=None disables the timeouts for a request; a client takes a default timeout for all its requests; connect, read, write and pool timeouts are set separately."
+author: cykrim
+reviewer: cykrim

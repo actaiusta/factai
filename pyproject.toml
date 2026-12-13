@@ -1,0 +1,126 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "factai"
+version = "0.1.0b2"
+description = "Privacy-oriented Knowledge Versioning System"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Mirko Renzelli" }]
+keywords = ["llm", "git", "knowledge", "citations", "grounding", "question-answering", "privacy"]
+# No license classifier: the license expression above replaces it.
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Documentation",
+    "Topic :: Text Processing",
+]
+dependencies = [
+    "markdown-it-py>=4.3",
+    "pydantic>=2.12",
+    "pyyaml>=6.0.2",
+    "rfc8785>=0.1.4",
+    "rich>=15",
+    "typer>=0.29",
+    "zstandard>=0.23",
+]
+
+[project.urls]
+Homepage = "https://github.com/actaiusta/factai"
+Source = "https://github.com/actaiusta/factai"
+Issues = "https://github.com/actaiusta/factai/issues"
+
+[project.scripts]
+factai = "factai.interfaces.cli:main"
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=2.8"]
+openai = ["openai>=3.51"]
+# The library of Google, and the HTTP client the adapter builds to give it.
+gemini = ["google-genai>=3.5", "httpx2>=2"]
+
+# Tools for whoever develops factai: never in what is published.
+[tool.uv.workspace]
+members = ["dev"]
+
+[tool.uv.sources]
+factai-dev = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "factai-dev",
+    # The provider libraries, to test the adapters that use them.
+    "anthropic>=2.8",
+    "coverage>=7.17",
+    "google-genai>=3.5",
+    "grimp>=3",
+    "mypy>=2.4",
+    "openai>=3.51",
+    "pytest>=9.2",
+    "ruff>=0.17.4",
+    "types-pyyaml>=6.0.12",
+]
+viewer = [
+    "datasette>=0.65.6,<0.66",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/factai"]
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+    "src",
+    "tests",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+]
+# The tests of the tools for developers need them, and the tests of the evaluation
+# need its data: neither is published.
+exclude = ["tests/dev", "tests/evaluation"]
+
+[tool.ruff]
+# The evaluation corpora are data: their code is written to be read, with its defects.
+extend-exclude = ["eval/corpora/*/state-*"]
+
+[tool.ruff.lint]
+extend-select = ["B", "BLE", "I", "S", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests assert, and set loose permissions on purpose to see them refused.
+"tests/**" = ["S101", "S103"]
+
+[tool.mypy]
+files = ["src/factai", "dev/src/factai_dev"]
+python_version = "3.11"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "--import-mode=importlib",
+    "--strict-config",
+    "--strict-markers",
+    "-m",
+    "not performance",
+]
+markers = [
+    "performance: times on the largest inputs, run before a release with `make performance`",
+]
+# A warning is a defect not yet understood: an exception lost in a thread is one.
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+source_pkgs = ["factai", "factai_dev"]

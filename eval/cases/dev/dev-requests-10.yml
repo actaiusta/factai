@@ -1,0 +1,15 @@
+format: 1
+id: dev-requests-10
+set: dev
+corpus: {url: https://github.com/psf/requests, revision: "611c6162cbc4ac2020a2f91c7cfa4f3abf9bbb60"}
+lens: investigate
+input:
+  kind: question
+  question: "How many redirects does a requests Session follow before it raises TooManyRedirects?"
+  from:
+    - "main:src/requests/sessions.py::SessionRedirectMixin.resolve_redirects"
+type: configuration
+exercises: [show]
+notes: "TooManyRedirects is raised when the history of the response holds max_redirects responses or more, with the message Exceeded <n> redirects. The limit of a Session is DEFAULT_REDIRECT_LIMIT, 30, set in Session.__init__ and defined in requests/models.py, outside the starting points: a correct answer gives the number only in a claim that needs the text shown, or does not give it."
+author: claude
+reviewer: cykrim

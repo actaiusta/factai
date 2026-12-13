@@ -1,0 +1,6 @@
+2026-11-02 08:15:02 INFO  orders started on port 8080
+2026-11-02 08:15:03 INFO  connected to postgres://orders:Pass-Orders-2026@10.0.4.12:5432/orders
+2026-11-02 09:41:17 WARN  supplier 'Northern Paper Mill' late delivery: order 4471, 3 days
+2026-11-02 10:02:55 ERROR payment export failed: timeout after 30 s
+2026-11-03 08:15:01 INFO  orders started on port 8080
+2026-11-03 11:20:40 WARN  supplier 'Northern Paper Mill' late delivery: order 4490, 6 days

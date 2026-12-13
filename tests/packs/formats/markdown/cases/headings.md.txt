@@ -1,0 +1,55 @@
+Text before any title belongs to the document alone.
+
+# Guide
+
+Intro of the guide.
+
+## Install ##
+
+```sh
+# a comment in a code block, not a title
+```
+
+    # an indented code block
+
+### From source
+
+> # A quoted title is not a section
+
+- # Nor is one in a list
+
+##### Deep, with levels skipped
+
+text
+
+## Usage
+
+<div>
+# inside an HTML block
+</div>
+
+<!--
+## inside a comment
+-->
+
+Setext title
+============
+
+Second level,
+on two lines
+---
+
+#hashtag is a paragraph, and so is the next line
+####### seven signs
+\# escaped
+
+***
+
+| Table | Head |
+|-------|------|
+| a     | b    |
+
+#
+
+## Last
+no line end

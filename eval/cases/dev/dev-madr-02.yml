@@ -1,0 +1,15 @@
+format: 1
+id: dev-madr-02
+set: dev
+corpus: {url: https://github.com/adr/madr, revision: "ba75bb1b20d42af5746b246ad348c202419ae681"}
+lens: investigate
+input:
+  kind: question
+  question: "Which parts of the full ADR template are marked as optional?"
+  from:
+    - "main:template/adr-template.md"
+type: overview
+exercises: [long_answer]
+notes: "The metadata of the header (status, date, deciders, consulted, informed); the sections Decision Drivers, Consequences, Confirmation, Pros and Cons of the Options and More Information; the description of an option."
+author: cykrim
+reviewer: cykrim

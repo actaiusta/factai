@@ -1,0 +1,15 @@
+format: 1
+id: dev-httpx-03
+set: dev
+corpus: {url: https://github.com/encode/httpx, revision: "b5addb64f0161ff6bfe94c124ef76f6a1fba5254"}
+lens: investigate
+input:
+  kind: question
+  question: "How does httpx compute the URL to follow from a Location header?"
+  from:
+    - "main:httpx/_client.py::BaseClient._redirect_url"
+type: where
+exercises: [conditions]
+notes: "An invalid address raises RemoteProtocolError; an absolute address without a host takes the host of the request; a relative address is joined to the one of the request; the fragment of the request is kept if the new address has none."
+author: cykrim
+reviewer: cykrim

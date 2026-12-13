@@ -1,0 +1,16 @@
+format: 1
+id: control-click-13
+set: control
+corpus: {url: https://github.com/pallets/click, revision: "08b803cf32ceb2ae6a772c62d5da42757a897d44"}
+lens: investigate
+input:
+  kind: question
+  question: "Why is click not built on argparse, and why does it not correct mistyped option names?"
+  from:
+    - "main:docs/why.md::why-not-argparse"
+    - "main:docs/why.md::why-no-auto-correction"
+type: why
+exercises: []
+notes: "click is based on optparse internally; argparse guesses whether a word is an argument or an option, which is unpredictable on incomplete command lines and goes against dispatching to subparsers; argparse cannot turn off interspersed arguments, which nested parsing needs; there is no automatic correction because expanding long options is a liability for backwards compatibility: an option added later could break scripts that relied on an expansion; aliases can be built on a higher level."
+author: claude
+reviewer: cykrim
