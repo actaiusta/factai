@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "factai"
-version = "0.1.0b2"
+version = "0.1.0.dev1"
 description = "Privacy-oriented Knowledge Versioning System"
 readme = "README.md"
 requires-python = ">=3.11"
