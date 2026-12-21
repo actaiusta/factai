@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.1.1 (unreleased)
+
+### Summary
+
+none
+
+### Contracts
+
+none
+
+### Impact on knowledge
+
+none
+
+### Security
+
+none
+
+### Migrations
+
+none
+
+### Platforms
+
+none
+
 ## 0.1.0 (2026-12-16)
 
 ### Summary
