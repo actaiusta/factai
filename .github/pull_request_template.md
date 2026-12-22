@@ -1,4 +1,4 @@
-Every pull request resolves an issue. A new feature needs an issue labelled `accepted`. See [CONTRIBUTING.md](https://github.com/actaiusta/factai/blob/main/CONTRIBUTING.md).
+A pull request from a contributor resolves an issue, and a new feature needs an issue labelled `accepted`. A maintainer may open one without an issue and state here the rule it implements. See [CONTRIBUTING.md](https://github.com/actaiusta/factai/blob/main/CONTRIBUTING.md).
 
 Fixes #
 

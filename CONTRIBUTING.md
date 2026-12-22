@@ -13,7 +13,7 @@ Everyone who takes part in the project follows the [Code of Conduct](CODE_OF_CON
 
 The maintainers decide what enters Factai: only they can write to the repository and merge a pull request. You work in your fork.
 
-- Every pull request names the issue it resolves, with `Fixes #<number>` in its description. A pull request without an issue is labelled `needs-issue` and waits for one.
+- A pull request from a contributor names the issue it resolves, with `Fixes #<number>` in its description. A pull request without an issue is labelled `needs-issue` and waits for one.
 - A new feature or a change of behaviour needs an issue that a maintainer has labelled `accepted`. Open the issue first and agree on the approach there; a pull request for a feature whose issue is not accepted is closed. A maintainer labels an issue `needs-info` when something is missing to decide.
 - A pull request makes one change and targets `main`.
 - The branch is named after the issue: `42-watch-list` for issue 42.
@@ -53,6 +53,8 @@ make check
 ```
 
 It runs the formatter, the linter, the type checker and the tests with their coverage. Each one has its own target in the `Makefile`, and the pipeline runs the same targets.
+
+On a pull request the pipeline runs these checks on Linux with Python 3.11, 3.12 and 3.13, and builds the packages. macOS runs on every commit of `main`, once a week and before a release; on a pull request it runs when a maintainer adds the label `test:macos`, for a change that touches git, processes or files, where Linux and macOS behave differently. A pull request can be merged when the job `check`, which sums up the others, is green. A new push to the branch cancels the run of the previous commit.
 
 The times on the largest inputs are measured apart, on a quiet machine, before a release:
 
