@@ -5,8 +5,23 @@ on:
     # main, and the branches that fix a published version: 0.1.x, 0.2.x, …
     branches: [main, "[0-9]+.[0-9]+.x"]
   pull_request:
+    # "labeled" runs the checks again when a maintainer adds test:macos.
+    types: [opened, synchronize, reopened, labeled]
+  # macOS also runs once a week, so that a change of the runner image shows up
+  # even when main does not move.
+  schedule:
+    - cron: "0 3 * * 1"
   # The release runs the same checks on the commit it publishes.
   workflow_call:
+
+# On a pull request a new push cancels the run of the previous commit, which
+# nobody will merge. Elsewhere every commit keeps its own run: the group holds
+# the commit, because GitHub cancels a run waiting in a group when a newer one
+# arrives, even without cancel-in-progress, and a commit of main would then
+# be left without checks.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -19,7 +34,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # macOS runs on every commit of main and of the fix branches, on the
+        # weekly run, in the release, and on a pull request labelled
+        # test:macos. On the other pull requests it is left out: on
+        # 21 December 2026 no hosted macOS runner took the same job three
+        # times in a row, each time for 15 minutes, while the Linux jobs took
+        # 3 to 4 minutes.
+        os: ${{ fromJSON((github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'test:macos')) && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
         python: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -51,3 +72,25 @@ jobs:
           python-version: "3.13"
           enable-cache: false
       - run: make distribution
+
+  # The only job the branch rules require. Its name does not change with the
+  # matrix, so the rules do not have to follow the matrix. It runs even when a
+  # job it needs fails or is cancelled, and then it fails: a required job
+  # that is skipped would count as passed.
+  check:
+    name: check
+    if: always()
+    needs: [checks, distribution]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job it needs succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for result in $RESULTS; do
+            if [ "$result" != success ]; then
+              exit 1
+            fi
+          done
